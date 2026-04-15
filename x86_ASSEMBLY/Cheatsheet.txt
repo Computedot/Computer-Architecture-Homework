@@ -1,0 +1,54 @@
+---1ST DOS CALL: GET CHARACTER & SHOW ON SCREEM (CHARACTER IS SAVED ON AL)
+
+MOV AH, 1
+INT 21H
+
+---2ND DOS CALL: PRINT ASCII CHARACTER
+
+MOV DL, CHAR
+ADD DL, 30H         ;USE TO GET THE ASCII VALUE OF A NUMBER
+MOV AH, 2
+INT 21H
+
+---8TH DOS CALL: GET CHARACTER & DONT SHOW ON SCREEN (CHARACTER IS SAVED ON AL)
+
+MOV AH, 8
+INT 21H
+
+---9TH DOS CALL: PRINT STRING
+
+LEA DX, MESSAGE
+MOV AH, 9
+INT 21H
+
+---------------------------------------------------------
+
+---READ NUMBER WITHOUT PRINTING
+            GET_NUMBER:
+                MOV AH, 8
+                INT 21H
+                CMP AL, 57
+                JA GET_NUMBER
+                CMP AL, 48
+                JB GET_NUMBER
+
+--READ CHARACTER WITHOUT PRINTING
+            READ_CHAR:
+                MOV AH, 8
+                INT 21H
+                CMP AL, 13
+                CMP AL, '.'
+                JE PRINT_CHAR
+                CMP AL, ' '
+                JE PRINT_CHAR
+                CMP AL, 'A'
+                JB READ_CHAR
+                CMP AL, 'Z'
+                JBE PRINT_CHAR
+                CMP AL, 'a'
+                JB READ_CHAR
+                CMP AL, 'z'
+                JBE PRINT_CHAR
+                JMP READ_CHAR
+
+
