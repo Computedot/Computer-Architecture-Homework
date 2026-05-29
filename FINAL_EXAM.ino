@@ -1,5 +1,3 @@
-//STYLIANOS CHRISTOS STEFANIS - 2024119
-
 #define led 9
 #define button 2
 
